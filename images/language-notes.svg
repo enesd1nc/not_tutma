@@ -1,0 +1,191 @@
+<svg width="300" height="350" viewBox="0 0 300 350" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Cosmic dark gradient background -->
+    <linearGradient id="cosmicBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0c29"/>
+      <stop offset="50%" style="stop-color:#302b63"/>
+      <stop offset="100%" style="stop-color:#24243e"/>
+    </linearGradient>
+    
+    <!-- Neon glow gradients -->
+    <linearGradient id="neonPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f953c6"/>
+      <stop offset="100%" style="stop-color:#b91d73"/>
+    </linearGradient>
+    
+    <linearGradient id="neonBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d2ff"/>
+      <stop offset="100%" style="stop-color:#3a7bd5"/>
+    </linearGradient>
+    
+    <linearGradient id="neonGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#11998e"/>
+      <stop offset="100%" style="stop-color:#38ef7d"/>
+    </linearGradient>
+    
+    <linearGradient id="neonOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f12711"/>
+      <stop offset="100%" style="stop-color:#f5af19"/>
+    </linearGradient>
+    
+    <linearGradient id="globeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea"/>
+      <stop offset="100%" style="stop-color:#764ba2"/>
+    </linearGradient>
+    
+    <!-- Glow filters -->
+    <filter id="glowPink" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feFlood flood-color="#f953c6" flood-opacity="0.8"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="glowBlue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feFlood flood-color="#00d2ff" flood-opacity="0.8"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="glowGreen" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feFlood flood-color="#38ef7d" flood-opacity="0.8"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="glowOrange" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feFlood flood-color="#f5af19" flood-opacity="0.8"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="glowPurple" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feFlood flood-color="#764ba2" flood-opacity="0.6"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="300" height="350" fill="url(#cosmicBg)" rx="20"/>
+  
+  <!-- Animated stars/particles -->
+  <circle cx="25" cy="40" r="2" fill="#fff" opacity="0.8">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="275" cy="35" r="1.5" fill="#fff" opacity="0.6">
+    <animate attributeName="opacity" values="0.2;0.8;0.2" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="40" cy="310" r="1.5" fill="#fff" opacity="0.7">
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="260" cy="300" r="2" fill="#fff" opacity="0.5">
+    <animate attributeName="opacity" values="0.3;0.9;0.3" dur="3.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="15" cy="175" r="1" fill="#fff" opacity="0.6">
+    <animate attributeName="opacity" values="0.2;0.7;0.2" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="285" cy="180" r="1.5" fill="#fff" opacity="0.5">
+    <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2.8s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Central Globe with glow -->
+  <circle cx="150" cy="130" r="55" fill="url(#globeGrad)" filter="url(#glowPurple)"/>
+  <circle cx="150" cy="130" r="55" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+  
+  <!-- Globe meridian lines -->
+  <ellipse cx="150" cy="130" rx="55" ry="20" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+  <ellipse cx="150" cy="130" rx="35" ry="55" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+  <line x1="150" y1="75" x2="150" y2="185" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+  <line x1="95" y1="130" x2="205" y2="130" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+  
+  <!-- Orbiting language bubbles -->
+  <g>
+    <!-- English - Top -->
+    <circle cx="150" cy="50" r="22" fill="url(#neonBlue)" filter="url(#glowBlue)"/>
+    <text x="150" y="48" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="9" font-weight="bold">HELLO</text>
+    <text x="150" y="59" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Arial, sans-serif" font-size="7">🇬🇧</text>
+  </g>
+  
+  <g>
+    <!-- French - Right -->
+    <circle cx="230" cy="110" r="22" fill="url(#neonPink)" filter="url(#glowPink)"/>
+    <text x="230" y="108" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="8" font-weight="bold">BONJOUR</text>
+    <text x="230" y="119" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Arial, sans-serif" font-size="7">🇫🇷</text>
+  </g>
+  
+  <g>
+    <!-- Spanish - Bottom Right -->
+    <circle cx="220" cy="185" r="22" fill="url(#neonOrange)" filter="url(#glowOrange)"/>
+    <text x="220" y="183" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="9" font-weight="bold">HOLA</text>
+    <text x="220" y="194" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Arial, sans-serif" font-size="7">🇪🇸</text>
+  </g>
+  
+  <g>
+    <!-- German - Bottom Left -->
+    <circle cx="80" cy="185" r="22" fill="url(#neonGreen)" filter="url(#glowGreen)"/>
+    <text x="80" y="183" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="9" font-weight="bold">HALLO</text>
+    <text x="80" y="194" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Arial, sans-serif" font-size="7">🇩🇪</text>
+  </g>
+  
+  <g>
+    <!-- Japanese - Left -->
+    <circle cx="70" cy="110" r="22" fill="url(#neonBlue)" filter="url(#glowBlue)"/>
+    <text x="70" y="108" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="9" font-weight="bold">こんにちは</text>
+    <text x="70" y="119" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Arial, sans-serif" font-size="7">🇯🇵</text>
+  </g>
+  
+  <!-- Connection lines between bubbles and globe -->
+  <line x1="150" y1="72" x2="150" y2="75" stroke="url(#neonBlue)" stroke-width="2" opacity="0.5"/>
+  <line x1="208" y1="115" x2="195" y2="120" stroke="url(#neonPink)" stroke-width="2" opacity="0.5"/>
+  <line x1="200" y1="175" x2="185" y2="165" stroke="url(#neonOrange)" stroke-width="2" opacity="0.5"/>
+  <line x1="100" y1="175" x2="115" y2="165" stroke="url(#neonGreen)" stroke-width="2" opacity="0.5"/>
+  <line x1="92" y1="115" x2="105" y2="120" stroke="url(#neonBlue)" stroke-width="2" opacity="0.5"/>
+  
+  <!-- Floating book/dictionary -->
+  <g filter="url(#softGlow)">
+    <rect x="100" y="225" width="100" height="70" rx="5" fill="#1a1a2e" stroke="url(#neonPink)" stroke-width="2"/>
+    <rect x="100" y="225" width="12" height="70" rx="5 0 0 5" fill="url(#neonPink)"/>
+    <rect x="118" y="235" width="70" height="3" fill="url(#neonBlue)" rx="1.5" opacity="0.8"/>
+    <rect x="118" y="243" width="55" height="2" fill="rgba(255,255,255,0.5)" rx="1"/>
+    <rect x="118" y="250" width="65" height="2" fill="rgba(255,255,255,0.5)" rx="1"/>
+    <rect x="118" y="257" width="45" height="2" fill="rgba(255,255,255,0.5)" rx="1"/>
+    <rect x="118" y="264" width="60" height="2" fill="rgba(255,255,255,0.5)" rx="1"/>
+    <rect x="118" y="271" width="50" height="2" fill="rgba(255,255,255,0.5)" rx="1"/>
+    <rect x="118" y="278" width="55" height="2" fill="rgba(255,255,255,0.5)" rx="1"/>
+    
+    <!-- ABC on book spine -->
+    <text x="106" y="265" fill="#fff" font-family="Arial, sans-serif" font-size="8" font-weight="bold" writing-mode="tb">ABC</text>
+  </g>
+  
+  <!-- Title badge at bottom -->
+  <rect x="45" y="305" width="210" height="35" rx="17.5" fill="rgba(255,255,255,0.1)" stroke="url(#neonPink)" stroke-width="2"/>
+  <text x="150" y="328" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="15" font-weight="bold" filter="url(#softGlow)">🌍 Yabancı Dil Notları</text>
+</svg>

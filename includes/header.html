@@ -1,0 +1,89 @@
+<!-- Header -->
+<header class="header" id="header">
+    <a href="index.html" class="logo-container">
+        <div class="logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <rect x="10" y="25" width="15" height="50" fill="url(#grad1)" transform="rotate(-15 17.5 50)" />
+                <rect x="35" y="15" width="15" height="70" fill="url(#grad1)" />
+                <rect x="60" y="25" width="15" height="50" fill="url(#grad1)" transform="rotate(15 67.5 50)" />
+                <circle cx="50" cy="50" r="45" fill="none" stroke="url(#grad1)" stroke-width="2" opacity="0.5" />
+            </svg>
+        </div>
+        <div class="logo-text">NoteMaster</div>
+    </a>
+    
+    <nav class="main-menu" id="mainMenu">
+        <a href="index.html" class="menu-item">Ana Sayfa</a>
+        <a href="notlarim.html" class="menu-item">Notlarım</a>
+        <a href="duyurular.html" class="menu-item">Duyurular</a>
+        <div class="menu-item dropdown">
+            <a href="urunlerimiz.html" class="menu-item-link">Ürünlerimiz <span class="dropdown-arrow">▼</span></a>
+            <div class="dropdown-menu">
+                <a href="gunluk-notlar.html">Günlük Notlar</a>
+                <a href="proje-notlari.html">Proje Notları</a>
+                <a href="ders-notlari.html">Ders Notları</a>
+                <a href="tarif-notlari.html">Tarif Notları</a>
+                <a href="yabanci-dil-notlari.html">Yabancı Dil Notları</a>
+            </div>
+        </div>
+        <div class="menu-item dropdown">
+            <a href="birimlerimiz.html" class="menu-item-link">Birimlerimiz <span class="dropdown-arrow">▼</span></a>
+            <div class="dropdown-menu">
+                <a href="toplanti-notlari.html">Toplantı Notları</a>
+                <a href="yaratici-fikirler.html">Yaratıcı Fikirler</a>
+                <a href="seyahat-notlari.html">Seyahat Notları</a>
+            </div>
+        </div>
+        <a href="hakkimizda.html" class="menu-item">Hakkımızda</a>
+        <a href="misyon-vizyon.html" class="menu-item">Misyon-Vizyon</a>
+        <a href="index.html#contact" class="menu-item">İletişim</a>
+        <a href="admin.html" class="menu-item" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 8px 15px; border-radius: 20px; margin-left: 10px;">🔐 Admin</a>
+        <a href="#" class="menu-item" onclick="openLoginModal(event)" style="background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; padding: 8px 15px; border-radius: 20px; margin-left: 10px;">👤 Giriş Yap</a>
+    </nav>
+    
+    <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</header>
+
+<script>
+// Mobile menu toggle
+document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById('menuToggle');
+    const mainMenu = document.getElementById('mainMenu');
+    
+    if (menuToggle && mainMenu) {
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            mainMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menuToggle.contains(e.target) && !mainMenu.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                mainMenu.classList.remove('active');
+            }
+        });
+        
+        // Highlight current page in menu
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('.menu-item').forEach(item => {
+            const href = item.getAttribute('href');
+            if (href === currentPage || href === './' + currentPage) {
+                item.classList.add('active');
+            } else {
+                item.classList.remove('active');
+            }
+        });
+    }
+});
+</script>
